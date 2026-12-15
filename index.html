@@ -20,9 +20,10 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #1a0a0a; /* Dark Red Background */
+            background-color: #1a0a0a; /* Default Dark Red Background */
             color: #e5e7eb;
             overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
         .navbar-scrolled {
             background-color: rgba(26, 10, 10, 0.85);
@@ -38,7 +39,7 @@
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
         }
         .glass-card:hover {
             transform: translateY(-8px);
@@ -95,6 +96,65 @@
         .screenshot-scrollbar::-webkit-scrollbar-track {
             background-color: rgba(255,255,255,0.1);
             border-radius: 10px;
+        }
+
+        /* ==================== DAY THEME STYLES ==================== */
+        body.day-theme {
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+        body.day-theme .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        body.day-theme .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        body.day-theme .glass-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: rgba(220, 38, 38, 0.45);
+        }
+        body.day-theme .text-white {
+            color: #111827 !important;
+        }
+        /* Red buttons ke andar text white hi rahega */
+        body.day-theme .bg-red-600,
+        body.day-theme .bg-red-600 * {
+            color: #ffffff !important;
+        }
+        body.day-theme .text-gray-300 {
+            color: #374151 !important;
+        }
+        body.day-theme .text-gray-400 {
+            color: #4b5563 !important;
+        }
+        body.day-theme .text-gray-500 {
+            color: #6b7280 !important;
+        }
+        body.day-theme .text-red-400 {
+            color: #dc2626 !important;
+        }
+        body.day-theme .bg-white\/5 {
+            background-color: #f1f5f9 !important;
+        }
+        body.day-theme .border-white\/10 {
+            border-color: rgba(0, 0, 0, 0.1) !important;
+        }
+        body.day-theme .hover\:text-white:hover {
+            color: #dc2626 !important;
+        }
+        body.day-theme .hover\:bg-gray-700:hover {
+            background-color: #e5e7eb !important;
+        }
+        body.day-theme .screenshot-scrollbar::-webkit-scrollbar-track {
+            background-color: rgba(0, 0, 0, 0.08);
+        }
+        body.day-theme #theme-toggle {
+            background-color: rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.2);
+            color: #111827;
         }
     </style>
 </head>
@@ -165,10 +225,10 @@
                         <div><p class="font-bold text-white">12+</p><p class="text-xs text-gray-400">Rated for 12+</p></div>
                         <div><p class="font-bold text-white">5M+</p><p class="text-xs text-gray-400">Downloads</p></div>
                     </div>
-                    <!-- Install Button -->
+                    <!-- Fixed Red Install Button -->
                     <div class="mt-6 w-full">
-                        <a href=https://raw.githubusercontent.com/esporthss/Esporths/662914bc86c3acf193956a4d743061280d2643ac/Esports_India.apk>
-                            Install (9 MB)
+                        <a href="https://raw.githubusercontent.com/esporthss/Esporths/662914bc86c3acf193956a4d743061280d2643ac/Esports_India.apk" download="Esports_India.apk" class="btn-glow inline-block w-full sm:w-auto sm:min-w-[220px] text-center bg-red-600 text-white font-bold text-base px-8 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:bg-red-500">
+                            Install
                         </a>
                     </div>
                 </div>
@@ -180,11 +240,11 @@
     <section id="screenshots" class="pt-12 pb-24 px-4">
         <div class="max-w-7xl mx-auto">
             <div class="flex gap-4 sm:gap-6 overflow-x-auto pb-4 -mx-5 px-5 screenshot-scrollbar">
-                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-135722.jpg"></div>
-                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261208-121421.jpg"></div>
-                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261208-121413.jpg"></div>
-                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-173713.jpg"></div>
-                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-134155.jpg"></div>
+                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-135722.jpg" class="rounded-xl w-full" alt="App Screenshot 1"></div>
+                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261208-121421.jpg" class="rounded-xl w-full" alt="App Screenshot 2"></div>
+                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261208-121413.jpg" class="rounded-xl w-full" alt="App Screenshot 3"></div>
+                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-173713.jpg" class="rounded-xl w-full" alt="App Screenshot 4"></div>
+                <div class="flex-shrink-0 w-48 sm:w-64"><img src="Screenshot_20261211-134155.jpg" class="rounded-xl w-full" alt="App Screenshot 5"></div>
             </div>
         </div>
     </section>
@@ -320,9 +380,30 @@
         </div>
     </footer>
 
+    <!-- Tiny Discreet Theme Toggle Button (Bottom Right Corner) -->
+    <button id="theme-toggle" title="Switch Theme (Default / Day)" aria-label="Switch Theme" class="fixed bottom-1.5 right-1.5 z-50 w-4 h-4 rounded-full flex items-center justify-center opacity-20 hover:opacity-100 transition-opacity duration-300 cursor-pointer border border-white/20 bg-white/10 text-white text-[9px] leading-none">
+        <span id="theme-icon">☀</span>
+    </button>
+
     <!-- Scripts -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            // Theme Toggle Logic (Default / Day)
+            const themeBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const savedTheme = localStorage.getItem('esports-theme');
+
+            if (savedTheme === 'day') {
+                document.body.classList.add('day-theme');
+                themeIcon.textContent = '🌙';
+            }
+
+            themeBtn.addEventListener('click', () => {
+                const isDay = document.body.classList.toggle('day-theme');
+                themeIcon.textContent = isDay ? '🌙' : '☀';
+                localStorage.setItem('esports-theme', isDay ? 'day' : 'default');
+            });
+
             // Navbar scroll effect
             const navbar = document.getElementById('navbar');
             window.addEventListener('scroll', () => {
